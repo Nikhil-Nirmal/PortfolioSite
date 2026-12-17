@@ -23,15 +23,16 @@ log = logging.getLogger("portfolio-rag")
 settings = get_settings()
 pipeline = RagPipeline(settings)
 
-# Per-IP sliding window. In-memory is fine for a single free-tier instance; swap for
-# Redis if this ever runs on more than one process.
+# Per-IP sliding window, in memory. On a single server that's exact; on serverless
+# (Vercel) each warm instance keeps its own window, so it's a speed bump rather than a
+# hard limit. The provider's own quota is the real backstop either way.
 _hits: dict[str, deque[float]] = defaultdict(deque)
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     log.info("Building index...")
-    pipeline.build()
+    pipeline.ensure_built()
     log.info(
         "Ready: %d chunks, mode=%s",
         len(pipeline.chunks),
@@ -92,6 +93,7 @@ def _check_rate_limit(ip: str) -> None:
 
 @app.get("/api/health")
 def health() -> dict:
+    pipeline.ensure_built()
     return {
         "status": "ok",
         "chunks": len(pipeline.chunks),
@@ -126,6 +128,7 @@ def chat(payload: ChatRequest, request: Request) -> ChatResponse:
 
     started = time.perf_counter()
     try:
+        pipeline.ensure_built()
         result = pipeline.answer(question)
     except QuotaExceeded:
         log.warning("Provider quota exhausted")

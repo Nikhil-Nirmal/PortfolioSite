@@ -35,13 +35,15 @@ class Settings(BaseSettings):
     embedding_model: str = "models/gemini-embedding-001"
     temperature: float = 0.2
     max_output_tokens: int = 1024
-    request_timeout_seconds: int = 30
+    request_timeout_seconds: int = 45
     # Thinking tokens are billed against max_output_tokens, and this task is
     # extractive, so we ask for as little thinking as possible. Models disagree about
     # what they accept: the flagship flash takes 0, the lite models reject 0 but take
-    # a small positive budget. Set to None to leave the field off entirely; the
-    # pipeline falls back to that automatically if the model rejects the value.
-    thinking_budget: int | None = 0
+    # a small positive budget. None leaves the field off, which the lite models
+    # accept; it's the default because a rejected value costs an extra round trip on
+    # every serverless cold start. If you set a value the model rejects, the
+    # pipeline drops it and retries automatically.
+    thinking_budget: int | None = None
     # Sources shown to the visitor. Retrieval uses top_k; this only trims the list
     # under the answer, which gets noisy past three.
     max_sources_shown: int = 3

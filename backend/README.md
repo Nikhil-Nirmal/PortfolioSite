@@ -1,13 +1,3 @@
----
-title: Portfolio RAG Assistant
-emoji: 💬
-colorFrom: green
-colorTo: gray
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Portfolio RAG Assistant
 
 A retrieval-augmented generation assistant that answers questions about Nikhil Nirmal,
@@ -175,6 +165,13 @@ Everything it can say lives in `knowledge/*.md`:
 Edit the markdown, restart, and the index rebuilds automatically (it is fingerprinted
 against the file contents, so only real changes trigger re-embedding).
 
+**Then commit `.index_cache/`.** The vectors are checked in so the deployed service
+never has to embed the corpus itself: serverless hosts have no persistent disk, so
+without the committed cache every cold start would spend embedding quota. Run the
+eval (`python -m tests.run_eval`) after editing, which rebuilds the cache and checks
+retrieval in one go, and commit the new `.npy`/`.json` pair. Forgetting is not fatal -
+the service logs a warning and embeds into a temp dir - just wasteful.
+
 **Things worth checking before you deploy:**
 
 - The two AI projects have no repository links yet. Add them to `projects.md` once the
@@ -188,43 +185,35 @@ against the file contents, so only real changes trigger re-embedding).
 
 ## Deploying
 
-### Hugging Face Spaces (free, no card, no sleep on CPU basic)
+### Vercel (free Hobby plan, no card)
 
-A Space is its own git repository, and it expects the `Dockerfile` at *its* root — so
-this `backend/` directory is pushed as the Space root with `git subtree`.
+Hobby is free for personal, non-commercial projects, and its limits are hard caps:
+when they run out the function pauses rather than billing you. The static site stays
+on Netlify, so even then only the assistant goes quiet.
 
-1. Create a Space: **huggingface.co/new-space** → SDK **Docker**, template **Blank**,
-   hardware **CPU basic (free)**, visibility **Public**.
-2. In the Space: **Settings → Variables and secrets** —
-   - secret `GOOGLE_API_KEY` = your Gemini key
-   - variable `ALLOWED_ORIGINS` = your portfolio's URL
-3. From the repository root, push only this directory:
-
-   ```
-   git remote add hf https://huggingface.co/spaces/<user>/<space>
-   git subtree push --prefix backend hf main
-   ```
-
-   Git asks for a username (your HF username) and a password — paste a **write**
-   access token from huggingface.co/settings/tokens, not your account password.
-4. Copy the Space's direct URL — `https://<user>-<space>.hf.space`, *not* the
-   `huggingface.co/spaces/...` page — into `DEPLOYED_API_BASE` at the top of
+1. Sign in at **vercel.com** with GitHub and choose the **Hobby** plan.
+2. **Add New → Project**, import this repository.
+3. Before deploying, set **Root Directory** to `backend` and **Framework Preset** to
+   **Other**. Leave the build and output settings empty.
+4. Under **Environment Variables** add:
+   - `GOOGLE_API_KEY` = your Gemini key
+   - `ALLOWED_ORIGINS` = your portfolio's URL, e.g. `https://nikhil-nirmal.netlify.app`
+5. **Deploy**. Then open `https://<project>.vercel.app/api/health` - it should return
+   `"status": "ok"` and `"mode": "generated"`.
+6. Copy `https://<project>.vercel.app` into `DEPLOYED_API_BASE` at the top of
    `scripts/chat.js`.
 
-The YAML header at the top of this file is Space configuration; `app_port: 7860`
-matches the `Dockerfile`. Leave it in place.
+How it runs there: `api/index.py` is the function, `vercel.json` routes every path to
+it, and FastAPI does the routing. Startup hooks aren't guaranteed on serverless, so
+the pipeline builds itself on the first request and is reused while the instance is
+warm. The per-IP rate limit is per instance there, so treat it as a speed bump; the
+Gemini quota is the real backstop.
 
-### Render (free tier, asks for a card at signup)
+### Anything that runs a container
 
-1. Push this repository to GitHub.
-2. In Render: **New → Blueprint**, select the repo. It reads `render.yaml` from the
-   repository root.
-3. Set `GOOGLE_API_KEY` in the service's Environment tab.
-4. Copy the service URL into `DEPLOYED_API_BASE` at the top of `scripts/chat.js`.
-
-The free tier sleeps after 15 minutes idle, so the first request after a quiet spell
-takes 30–60 seconds. The front end handles this: it shows "waking the server (free
-tier)" rather than appearing broken.
+The `Dockerfile` runs on any container host. It listens on `$PORT` (default 7860)
+and runs as a non-root user. Render's free tier works with `render.yaml` at the
+repository root, but asks for a card at signup.
 
 ---
 

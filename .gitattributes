@@ -1,0 +1,2 @@
+# Embedding vectors: never let line-ending conversion touch them.
+*.npy binary

@@ -1,0 +1,262 @@
+[
+  {
+    "text": "[experience]\n# Experience, Education and Certifications \u2014 Nikhil Nirmal",
+    "source": "experience",
+    "section": ""
+  },
+  {
+    "text": "[experience] Python Developer Intern \u2014 Q Spyders, Ahmedabad\nJuly 2025 to June 2026\n\n- Built Python scripts and object-oriented modules, using Pandas and NumPy for data\n  cleaning and analysis tasks.\n- Developed front-end skills (HTML, CSS, JavaScript) alongside core Python work.\n- Completed assignments and mini-projects applying Python to data tasks.\n- Learned quickly in a fast-paced environment and earned a certificate of completion.",
+    "source": "experience",
+    "section": "Python Developer Intern \u2014 Q Spyders, Ahmedabad"
+  },
+  {
+    "text": "[experience] Teaching Assistant \u2014 Mahatma Gandhi Institute of Technology\n2023 to 2024\n\n- Mentored more than 70 students across Object-Oriented Programming (Java), Advanced\n  Java and Web Programming.\n- Ran doubt-clearing sessions, prepared supplementary material and assisted with lab\n  coordination.\n- Built strong technical communication skills by breaking down complex programming\n  concepts for students at varying skill levels.",
+    "source": "experience",
+    "section": "Teaching Assistant \u2014 Mahatma Gandhi Institute of Technology"
+  },
+  {
+    "text": "[experience] Education\nB.E. Computer Engineering\nMahatma Gandhi Institute of Technology, Navsari\n2021 to 2025\nCGPA: 8.27 out of 10",
+    "source": "experience",
+    "section": "Education"
+  },
+  {
+    "text": "[experience] Certifications\n- Microsoft Azure AI Fundamentals (AI-900)\n- Introduction to LangGraph \u2014 LangChain Academy\n- HackerRank Certified \u2014 JavaScript (Intermediate)\n- HackerRank Certified \u2014 JavaScript (Basic)\n- Python Developer Intern Certificate \u2014 Q Spyders, Ahmedabad",
+    "source": "experience",
+    "section": "Certifications"
+  },
+  {
+    "text": "[experience] Achievements\n- Student Council President \u2014 led campus-wide initiatives and represented the student\n  body at institutional events.\n- Best Anchor Award, won twice, for hosting and presenting at college-level events.",
+    "source": "experience",
+    "section": "Achievements"
+  },
+  {
+    "text": "[experience] Years of experience\nNikhil graduated in 2025 and has been writing code since his undergraduate degree,\nwith his first professional role being the Python Developer Internship at Q Spyders\nstarting July 2025. He is early-career.",
+    "source": "experience",
+    "section": "Years of experience"
+  },
+  {
+    "text": "[faq]\n# Frequently Asked Questions \u2014 Nikhil Nirmal\n\nThese are answers to questions recruiters and hiring managers commonly ask.",
+    "source": "faq",
+    "section": ""
+  },
+  {
+    "text": "[faq] How do I contact Nikhil?\nEmail him at nikhilnirmal783@gmail.com. He is also reachable on LinkedIn at\nhttps://www.linkedin.com/in/nikhil-nirmal-1a6bb420b/ and his code is on GitHub at\nhttps://github.com/Nikhil-Nirmal",
+    "source": "faq",
+    "section": "How do I contact Nikhil?"
+  },
+  {
+    "text": "[faq] Is Nikhil available for work?\nYes. He is open to AI/ML engineering, Generative AI, data science associate and\nPython backend roles. Email him to discuss availability and notice period.",
+    "source": "faq",
+    "section": "Is Nikhil available for work?"
+  },
+  {
+    "text": "[faq] Where is Nikhil based, and is he open to relocating?\nHe is based in Navsari, Gujarat, India. Questions about relocation, visa status or\nremote work are best asked directly by email.",
+    "source": "faq",
+    "section": "Where is Nikhil based, and is he open to relocating?"
+  },
+  {
+    "text": "[faq] What is Nikhil's strongest project?\nHis RAG-Based Document Assistant. It is a complete retrieval-augmented generation\npipeline exposed as a FastAPI REST API, including an evaluation step that checks\nanswers for relevance and faithfulness. The chatbot answering this question is built\non the same approach.",
+    "source": "faq",
+    "section": "What is Nikhil's strongest project?"
+  },
+  {
+    "text": "[faq] Does Nikhil have production experience with LLMs?\nHe has built LLM-powered applications end to end \u2014 RAG pipelines, prompt engineering,\ntool calling and output evaluation \u2014 during his internship and personal projects. He\nis early-career, so this is hands-on project and internship experience rather than\nyears of running systems at scale.",
+    "source": "faq",
+    "section": "Does Nikhil have production experience with LLMs?"
+  },
+  {
+    "text": "[faq] What is Nikhil's experience with machine learning specifically?\nApplied rather than research-focused. He has used Scikit-learn, Pandas and NumPy for\ndata work, TensorFlow.js for a real-time computer vision project (the Sign Language\nInterpreter), and embedding models for semantic retrieval. He has not published\nresearch or trained large models from scratch.",
+    "source": "faq",
+    "section": "What is Nikhil's experience with machine learning specifically?"
+  },
+  {
+    "text": "[faq] What languages does Nikhil program in?\nPython is his primary language. He also works in JavaScript and TypeScript, and has\ntaught Java (he was a Teaching Assistant for Object-Oriented Programming in Java and\nAdvanced Java).",
+    "source": "faq",
+    "section": "What languages does Nikhil program in?"
+  },
+  {
+    "text": "[faq] Can Nikhil work with cloud platforms?\nHe holds the Microsoft Azure AI Fundamentals (AI-900) certification and has worked\nwith Azure OpenAI. He also uses Docker and has set up CI/CD workflows.",
+    "source": "faq",
+    "section": "Can Nikhil work with cloud platforms?"
+  },
+  {
+    "text": "[faq] What makes Nikhil different from other early-career candidates?\nThree things. He evaluates his own AI systems rather than shipping them untested, and\ndocuments failure cases. He built his own CSS component library and then used it in a\nreal application, so he finishes what he starts. And a year as a Teaching Assistant\nmentoring over 70 students means he can explain technical work clearly, which matters\nin client-facing roles.",
+    "source": "faq",
+    "section": "What makes Nikhil different from other early-career candidates?"
+  },
+  {
+    "text": "[faq] Can I see Nikhil's resume?\nYes \u2014 ask him by email at nikhilnirmal783@gmail.com and he will send the version\nmatched to the role.",
+    "source": "faq",
+    "section": "Can I see Nikhil's resume?"
+  },
+  {
+    "text": "[faq] What is this chatbot?\nIt is a retrieval-augmented generation assistant built by Nikhil, running on FastAPI,\nLangChain, FAISS and Google Gemini. It only answers from his resume and project notes,\nand it will say so when a question falls outside that material rather than guessing.",
+    "source": "faq",
+    "section": "What is this chatbot?"
+  },
+  {
+    "text": "[profile]\n# Profile \u2014 Nikhil Nirmal",
+    "source": "profile",
+    "section": ""
+  },
+  {
+    "text": "[profile] Who he is\nNikhil Nirmal is a software developer based in Navsari, Gujarat, India. He builds\nAI-powered applications in Python, FastAPI, React and TypeScript, working with LLM\nAPIs, retrieval-augmented generation (RAG) and tool calling.\n\nHe is comfortable working independently from problem to working solution: building,\ntesting and iterating quickly, with Git/GitHub workflows, REST API integrations and\nclear documentation. He is technically curious and keen to help shape how AI is used\nin product development.\n\nHe also has experience with AI-assisted development using Claude and Claude Code.",
+    "source": "profile",
+    "section": "Who he is"
+  },
+  {
+    "text": "[profile] What roles he is looking for\nNikhil is looking for roles in:\n\n- AI / Machine Learning engineering\n- Generative AI application development\n- Data Science (associate level)\n- Python backend development\n\nHe is interested in Generative AI and decision science work, including client-facing\nenvironments.",
+    "source": "profile",
+    "section": "What roles he is looking for"
+  },
+  {
+    "text": "[profile] Contact\n- Email: nikhilnirmal783@gmail.com\n- GitHub: https://github.com/Nikhil-Nirmal\n- LinkedIn: https://www.linkedin.com/in/nikhil-nirmal-1a6bb420b/\n- Location: Navsari, Gujarat, India\n\nThe best way to reach Nikhil is by email at nikhilnirmal783@gmail.com.",
+    "source": "profile",
+    "section": "Contact"
+  },
+  {
+    "text": "[profile] Education\nB.E. in Computer Engineering from Mahatma Gandhi Institute of Technology, Navsari.\nStudied from 2021 to 2025. CGPA: 8.27 out of 10.",
+    "source": "profile",
+    "section": "Education"
+  },
+  {
+    "text": "[profile] Beyond engineering\nNikhil served as Student Council President at his college, leading campus-wide\ninitiatives and representing the student body at institutional events. He won the\nBest Anchor Award twice for hosting and presenting at college-level events. He also\nspent a year as a Teaching Assistant, which he credits for his ability to explain\ntechnical concepts clearly.",
+    "source": "profile",
+    "section": "Beyond engineering"
+  },
+  {
+    "text": "[projects]\n# Projects \u2014 Nikhil Nirmal\n\nNikhil's featured projects are the AI and machine learning ones listed first. The web\ndevelopment projects came earlier in his career and are listed afterwards.\n\n---",
+    "source": "projects",
+    "section": ""
+  },
+  {
+    "text": "[projects] 1. RAG-Based Document Assistant (featured AI project)\nStack: Python, LangChain, FAISS/Chroma, OpenAI / Azure OpenAI API, FastAPI\n\nThe problem: users needed accurate answers from a private set of documents, without\nhallucinated responses.\n\nWhat Nikhil built:",
+    "source": "projects",
+    "section": "1. RAG-Based Document Assistant (featured AI project)"
+  },
+  {
+    "text": "[projects] 1. RAG-Based Document Assistant (featured AI project)\nWhat Nikhil built:\n\n- An end-to-end RAG pipeline covering document loading, chunking, embedding, vector\n  storage, retrieval and grounded answer generation.\n- Prompt templates with system instructions that restrict answers to the retrieved\n  context and cite their sources.\n- The pipeline exposed as a REST API using FastAPI, with JSON request/response\n  handling and error handling, ready to plug into web apps and internal systems.\n- Validation with a test set of questions, checking answers for relevance and\n  faithfulness. He tuned chunk size and top-k, and documented failure cases and fixes.",
+    "source": "projects",
+    "section": "1. RAG-Based Document Assistant (featured AI project)"
+  },
+  {
+    "text": "[projects] 1. RAG-Based Document Assistant (featured AI project)\nWhy it matters: it shows the full lifecycle of a production-shaped RAG system, not\njust a prototype \u2014 including the evaluation step that most portfolio projects skip.\n\n---",
+    "source": "projects",
+    "section": "1. RAG-Based Document Assistant (featured AI project)"
+  },
+  {
+    "text": "[projects] 2. OCR-Based Document Retrieval and Q&A Pipeline (featured AI project)\nStack: Python, Tesseract OCR, Levenshtein distance, MySQL, embeddings, FAISS/Chroma,\nLangChain\n\nThe problem: retrieving records from large volumes of noisy, scanned PDFs, where\nmanual lookup was slow and error-prone.\n\nWhat Nikhil built:",
+    "source": "projects",
+    "section": "2. OCR-Based Document Retrieval and Q&A Pipeline (featured AI project)"
+  },
+  {
+    "text": "[projects] 2. OCR-Based Document Retrieval and Q&A Pipeline (featured AI project)\nWhat Nikhil built:\n\n- A multi-PDF ingestion pipeline that extracts, cleans and structures text, handling\n  skewed scans, inconsistent formatting and multi-column layouts.\n- Fuzzy name matching using Levenshtein distance, so queries stay tolerant of OCR\n  errors. This reduced lookup failures.\n- A modular architecture separating the ingestion, transformation and retrieval\n  layers, so each can be extended independently.\n- A retrieval layer using text chunking, embeddings and a vector store, supporting\n  semantic search over the extracted documents.\n- Testing against a defined set of test queries, checking retrieval accuracy against\n  known records, with failure cases and fixes documented.",
+    "source": "projects",
+    "section": "2. OCR-Based Document Retrieval and Q&A Pipeline (featured AI project)"
+  },
+  {
+    "text": "[projects] 2. OCR-Based Document Retrieval and Q&A Pipeline (featured AI project)\nWhy it matters: it is a real business problem rather than a tutorial dataset. The hard\npart was data quality \u2014 noisy OCR output \u2014 which is where most real data work lives.\n\n---",
+    "source": "projects",
+    "section": "2. OCR-Based Document Retrieval and Q&A Pipeline (featured AI project)"
+  },
+  {
+    "text": "[projects] 3. Hirelytics \u2014 job market data pipeline (featured data project)\nStack: Python, Remotive API, requests, CSV, standard-library HTML parsing\n\nRepository: https://github.com/Nikhil-Nirmal/Hirelytics\n\nAn ETL pipeline that collects remote job postings and turns them into a clean,\nanalysis-ready dataset. Nikhil's most recent project.\n\nHow it is built:",
+    "source": "projects",
+    "section": "3. Hirelytics \u2014 job market data pipeline (featured data project)"
+  },
+  {
+    "text": "[projects] 3. Hirelytics \u2014 job market data pipeline (featured data project)\n- `fetch_jobs.py` extracts postings from the Remotive API, validates the response\n  shape before trusting it, and fails loudly rather than saving bad data. Requests\n  use explicit timeouts and status checks.\n- Each run is saved as an immutable, UTC-timestamped snapshot under `data/raw/`, so\n  the original API response is never overwritten and any later result can be traced\n  back to the exact data it came from.\n- `inspect_jobs.py` profiles the raw data first \u2014 field types, sample values,\n  record counts, value distributions \u2014 so transformations are written against what\n  the data actually contains rather than what it is assumed to contain.",
+    "source": "projects",
+    "section": "3. Hirelytics \u2014 job market data pipeline (featured data project)"
+  },
+  {
+    "text": "[projects] 3. Hirelytics \u2014 job market data pipeline (featured data project)\nthe data actually contains rather than what it is assumed to contain.\n- `transform_jobs.py` cleans the records into `data/processed/silver_jobs.csv`:\n  stripping HTML out of job descriptions, normalising whitespace, and dropping\n  records missing required fields.\n- The raw-to-processed split follows the standard layered (medallion) approach to\n  data engineering.",
+    "source": "projects",
+    "section": "3. Hirelytics \u2014 job market data pipeline (featured data project)"
+  },
+  {
+    "text": "[projects] 3. Hirelytics \u2014 job market data pipeline (featured data project)\nWhy it matters: it shows data engineering discipline that is uncommon in early-career\nportfolios \u2014 profiling before transforming, immutable raw data, and validation at the\nboundary where bad data enters.\n\nCurrent state: the ingestion and cleaning layers are complete. The analysis and\nreporting layer, which would turn the cleaned dataset into actual hiring-market\ninsights, is still to come.\n\n---",
+    "source": "projects",
+    "section": "3. Hirelytics \u2014 job market data pipeline (featured data project)"
+  },
+  {
+    "text": "[projects] 4. Portfolio RAG Chatbot (this chatbot)\nStack: Python, FastAPI, LangChain, FAISS, Google Gemini, vanilla JavaScript\n\nThis chatbot is itself one of Nikhil's projects. It answers questions about his\nbackground by running a retrieval-augmented generation pipeline over his resume and\nproject notes.\n\nHow it works:",
+    "source": "projects",
+    "section": "4. Portfolio RAG Chatbot (this chatbot)"
+  },
+  {
+    "text": "[projects] 4. Portfolio RAG Chatbot (this chatbot)\nHow it works:\n\n- Markdown knowledge files are split into overlapping chunks with LangChain's\n  recursive text splitter.\n- Each chunk is embedded and stored in a FAISS index using inner-product similarity\n  over normalised vectors, which is equivalent to cosine similarity.\n- At query time the question is embedded, the most similar chunks are retrieved, and\n  a relevance threshold filters out weak matches.\n- The retrieved context is passed to Gemini with a system prompt that restricts\n  answers to that context only. If nothing relevant is retrieved, the assistant says\n  so rather than guessing.\n- The embedding index is cached to disk and rebuilt only when the knowledge files\n  change.",
+    "source": "projects",
+    "section": "4. Portfolio RAG Chatbot (this chatbot)"
+  },
+  {
+    "text": "[projects] 4. Portfolio RAG Chatbot (this chatbot)\nWhy it matters: it demonstrates the RAG skills on his resume in a way a recruiter can\nverify in ten seconds, by asking it a question.\n\n---",
+    "source": "projects",
+    "section": "4. Portfolio RAG Chatbot (this chatbot)"
+  },
+  {
+    "text": "[projects] 5. Sign Language Interpreter (SLI)\nStack: TensorFlow.js, JavaScript\n\nLive demo: https://slipro.netlify.app/\n\nA sign language interpreter that uses machine learning to convert a live video feed of\nhand signs into text in real time, running in the browser with TensorFlow.js. The goal\nwas to let users communicate more effectively with their computers and with other\npeople.\n\nThis is Nikhil's main computer vision project and his closest work to deep learning.\n\n---",
+    "source": "projects",
+    "section": "5. Sign Language Interpreter (SLI)"
+  },
+  {
+    "text": "[projects] 6. Zest UI\nStack: CSS, HTML, JavaScript\n\nLive demo: https://zest-ui.netlify.app/\n\nA CSS component library built from scratch, covering alerts, avatars, badges, buttons,\ncards, images, lists, toasts, ratings, modals, navigation and sliders. It ships with\nits own documentation site.\n\nNikhil then used Zest UI as the component layer in his own ShoppyZone e-commerce app,\nso the library was proven in a real application rather than only documented.\n\n---",
+    "source": "projects",
+    "section": "6. Zest UI"
+  },
+  {
+    "text": "[projects] 7. ShoppyZone\nStack: React.js, JavaScript, Zest UI\n\nLive demo: https://shoppyzone.netlify.app/\n\nAn online clothing store built as a single-page React application \u2014 a full e-commerce\nfront end, styled with his own Zest UI component library. This is his largest React\nproject.\n\n---",
+    "source": "projects",
+    "section": "7. ShoppyZone"
+  },
+  {
+    "text": "[projects] 8. Tabfi\nStack: JavaScript, HTML, CSS\n\nLive demo: https://tabfi.netlify.app/\n\nA productivity new-tab replacement that gives the browser a colourful update. Tabfi\nwas built in 48 hours during a hackathon hosted by neoG Camp, a coding bootcamp.\n\n---",
+    "source": "projects",
+    "section": "8. Tabfi"
+  },
+  {
+    "text": "[projects] 9. Mapty\nStack: JavaScript, Leaflet, geolocation APIs\n\nLive demo: https://maptylive.netlify.app/\n\nA workout tracking web app that logs cycling and running sessions on an interactive\nmap, storing them against their geographic location.\n\n---",
+    "source": "projects",
+    "section": "9. Mapty"
+  },
+  {
+    "text": "[projects] Where to find the code\nAll of Nikhil's public code is at https://github.com/Nikhil-Nirmal",
+    "source": "projects",
+    "section": "Where to find the code"
+  },
+  {
+    "text": "[skills]\n# Technical Skills \u2014 Nikhil Nirmal",
+    "source": "skills",
+    "section": ""
+  },
+  {
+    "text": "[skills] Generative AI and automation\n- LLM APIs: OpenAI, Azure OpenAI, Google Gemini\n- Retrieval-Augmented Generation (RAG)\n- Embeddings and vector databases: FAISS, Chroma\n- LangChain and LangGraph\n- Prompt engineering\n- Tool calling / function calling\n- LLM output evaluation (relevance and faithfulness checking)\n- AI-assisted development with Claude and Claude Code",
+    "source": "skills",
+    "section": "Generative AI and automation"
+  },
+  {
+    "text": "[skills] Programming and data\n- Python (primary language)\n- SQL (MySQL)\n- Firebase (NoSQL)\n- Pandas, NumPy, Scikit-learn, Matplotlib\n- JSON, REST APIs\n- ETL pipelines: API ingestion, data profiling, cleaning and validation, layered\n  raw/processed storage",
+    "source": "skills",
+    "section": "Programming and data"
+  },
+  {
+    "text": "[skills] Web development\n- TypeScript and JavaScript\n- React.js\n- FastAPI\n- HTML, CSS, Tailwind CSS\n- REST API design and integration",
+    "source": "skills",
+    "section": "Web development"
+  },
+  {
+    "text": "[skills] Engineering practices\n- Git and GitHub\n- Docker\n- CI/CD\n- Postman\n- Testing and validation\n- Technical documentation",
+    "source": "skills",
+    "section": "Engineering practices"
+  },
+  {
+    "text": "[skills] Cloud and AI platforms\n- Microsoft Azure (Azure OpenAI)",
+    "source": "skills",
+    "section": "Cloud and AI platforms"
+  },
+  {
+    "text": "[skills] Strongest areas\nNikhil's strongest areas are Python, RAG pipeline development, and building REST APIs\nwith FastAPI. His machine learning exposure is mainly applied: using Scikit-learn,\nPandas and NumPy for data work, and TensorFlow.js for a computer vision project,\nrather than research-level model training from scratch.",
+    "source": "skills",
+    "section": "Strongest areas"
+  }
+]

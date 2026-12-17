@@ -14,6 +14,8 @@ import json
 import logging
 import math
 import re
+import tempfile
+import threading
 from collections import Counter
 from dataclasses import dataclass, asdict
 from pathlib import Path
@@ -24,6 +26,8 @@ from .config import CACHE_DIR, KNOWLEDGE_DIR, Settings
 from .prompts import NO_CONTEXT_REPLY, SYSTEM_PROMPT, USER_PROMPT
 
 log = logging.getLogger(__name__)
+
+TEMP_CACHE_DIR = Path(tempfile.gettempdir()) / "portfolio-rag-cache"
 
 _HEADING_RE = re.compile(r"^##\s+(.*)$", re.MULTILINE)
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
@@ -221,8 +225,24 @@ class RagPipeline:
         self._embeddings = None
         self._llm = None
         self._no_thinking_arg = False
+        self._built = False
+        self._build_lock = threading.Lock()
 
     # -- build ------------------------------------------------------------- #
+
+    def ensure_built(self) -> None:
+        """Build once, on first use.
+
+        Serverless hosts don't reliably run ASGI lifespan hooks, so the API calls
+        this on every request instead of relying on startup. It's a no-op after the
+        first call.
+        """
+        if self._built:
+            return
+        with self._build_lock:
+            if not self._built:
+                self.build()
+                self._built = True
 
     def build(self) -> None:
         sections = load_sections(KNOWLEDGE_DIR)
@@ -254,35 +274,53 @@ class RagPipeline:
         hasher.update(str(self.settings.chunk_overlap).encode())
         for path in sorted(KNOWLEDGE_DIR.glob("*.md")):
             hasher.update(path.name.encode())
-            hasher.update(path.read_bytes())
+            # Hash the text with newlines normalised, not the raw bytes: a Windows
+            # checkout has CRLF and a Linux deploy has LF, and the committed cache
+            # must match on both or every cold start re-embeds the corpus.
+            hasher.update(path.read_text(encoding="utf-8").encode())
         return hasher.hexdigest()[:16]
 
     def _load_or_create_vectors(self) -> np.ndarray:
-        CACHE_DIR.mkdir(parents=True, exist_ok=True)
         fingerprint = self._fingerprint()
-        vec_path = CACHE_DIR / f"{fingerprint}.npy"
-        meta_path = CACHE_DIR / f"{fingerprint}.json"
+        # The committed cache first; then a temp dir, which is the only writable
+        # place on serverless hosts such as Vercel.
+        for directory in (CACHE_DIR, TEMP_CACHE_DIR):
+            vec_path = directory / f"{fingerprint}.npy"
+            meta_path = directory / f"{fingerprint}.json"
+            if vec_path.exists() and meta_path.exists():
+                cached = json.loads(meta_path.read_text(encoding="utf-8"))
+                if len(cached) == len(self.chunks):
+                    log.info("Reusing cached embeddings (%s) from %s", fingerprint, directory)
+                    return np.load(vec_path)
 
-        if vec_path.exists() and meta_path.exists():
-            cached = json.loads(meta_path.read_text(encoding="utf-8"))
-            if len(cached) == len(self.chunks):
-                log.info("Reusing cached embeddings (%s)", fingerprint)
-                return np.load(vec_path)
-
-        log.info("Embedding %d chunks with %s", len(self.chunks), self.settings.embedding_model)
+        log.warning(
+            "No cached embeddings for %s - embedding %d chunks with %s. If this is a "
+            "deployment, regenerate the cache locally and commit it.",
+            fingerprint, len(self.chunks), self.settings.embedding_model,
+        )
         vectors = np.asarray(
             self.embeddings.embed_documents([c.text for c in self.chunks]),
             dtype="float32",
         )
-        np.save(vec_path, vectors)
-        meta_path.write_text(
-            json.dumps([asdict(c) for c in self.chunks], indent=2), encoding="utf-8"
-        )
-        # Drop stale caches from earlier builds.
-        for stale in CACHE_DIR.iterdir():
-            if not stale.name.startswith(fingerprint):
-                stale.unlink(missing_ok=True)
+        self._save_cache(fingerprint, vectors)
         return vectors
+
+    def _save_cache(self, fingerprint: str, vectors: np.ndarray) -> None:
+        meta = json.dumps([asdict(c) for c in self.chunks], indent=2)
+        for directory in (CACHE_DIR, TEMP_CACHE_DIR):
+            try:
+                directory.mkdir(parents=True, exist_ok=True)
+                np.save(directory / f"{fingerprint}.npy", vectors)
+                (directory / f"{fingerprint}.json").write_text(meta, encoding="utf-8")
+            except OSError as exc:
+                log.info("Cache dir %s not writable (%s); trying the next", directory, exc)
+                continue
+            # Drop stale caches from earlier builds.
+            for stale in directory.iterdir():
+                if not stale.name.startswith(fingerprint):
+                    stale.unlink(missing_ok=True)
+            return
+        log.warning("Could not write the embedding cache anywhere; continuing in memory")
 
     def _build_faiss(self, vectors: np.ndarray) -> None:
         import faiss
