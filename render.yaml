@@ -15,6 +15,8 @@ services:
         sync: false
       - key: PYTHON_VERSION
         value: "3.12"
-      # Replace with your real portfolio origin once deployed.
+      # The live portfolio, plus localhost for development. Add Netlify deploy
+      # previews (https://<branch>--nikhil-nirmal.netlify.app) here if you need the
+      # assistant to work on them too.
       - key: ALLOWED_ORIGINS
-        value: "*"
+        value: "https://nikhil-nirmal.netlify.app,http://localhost:8000,http://127.0.0.1:8000"
