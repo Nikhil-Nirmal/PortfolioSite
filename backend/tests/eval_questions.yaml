@@ -1,0 +1,73 @@
+# Retrieval evaluation set.
+#
+# Each case lists a question and the knowledge files that MUST appear among the
+# retrieved sources. This catches the usual RAG regressions: a chunk-size change that
+# splits an answer in half, a threshold that silently filters out good hits, or a new
+# knowledge file that drowns out an old one.
+#
+# Run with:  python -m tests.run_eval
+
+- question: What AI projects has Nikhil built?
+  expect_sources: [projects]
+
+- question: Does he have experience with RAG and LangChain?
+  expect_sources: [projects, skills]
+
+- question: Tell me about the OCR pipeline
+  expect_sources: [projects]
+
+- question: How do I contact Nikhil?
+  expect_sources: [profile, faq]
+
+- question: What is his education?
+  expect_sources: [experience, profile]
+
+- question: What certifications does he hold?
+  expect_sources: [experience]
+
+- question: Where did he intern?
+  expect_sources: [experience]
+
+- question: What is his strongest project?
+  expect_sources: [faq]
+
+- question: Does he know React?
+  expect_sources: [skills]
+
+- question: Has he worked with vector databases?
+  expect_sources: [skills, projects]
+
+- question: What did he do as a teaching assistant?
+  expect_sources: [experience]
+
+- question: Is he available for work?
+  expect_sources: [faq, profile]
+
+- question: Tell me about Zest UI
+  expect_sources: [projects]
+
+- question: Has he built any data pipelines?
+  expect_sources: [projects, skills]
+
+- question: What is Hirelytics?
+  expect_sources: [projects]
+
+- question: What is his machine learning experience?
+  expect_sources: [faq, skills]
+
+# Out-of-scope, no shared vocabulary with the knowledge base: retrieval itself should
+# come back empty, so the assistant declines without ever calling the LLM.
+- question: What is the capital of Brazil?
+  expect_no_results: true
+
+- question: Who won the football world cup in 1998?
+  expect_no_results: true
+
+# Out-of-scope but lexically close -- "Python" and "API" do appear in the knowledge
+# base, so retrieval legitimately returns something and it is the system prompt's job
+# to refuse. Only checked with --answers.
+- question: Write me a Python script to scrape a website
+  expect_refusal: true
+
+- question: Explain how to build a REST API in Flask
+  expect_refusal: true

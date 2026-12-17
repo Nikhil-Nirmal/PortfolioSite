@@ -1,0 +1,20 @@
+# Render blueprint. In the Render dashboard: New > Blueprint, point it at this repo.
+# Then set GOOGLE_API_KEY in the service's Environment tab (it is marked sync: false
+# so it is never committed).
+services:
+  - type: web
+    name: nikhil-portfolio-rag
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12"
+      # Replace with your real portfolio origin once deployed.
+      - key: ALLOWED_ORIGINS
+        value: "*"

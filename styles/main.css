@@ -187,3 +187,85 @@ input:focus{
 .icone.error{
   color:#F78F85;
 }
+/* ===================================================== AI assistant ===== */
+
+/* .buttons-flex and .status are absolutely positioned, so the title bar has to be
+   their containing block or they escape to the viewport. */
+.menu{position:relative;}
+
+.status{
+  position:absolute;
+  right:10px;
+  font-size:11px;
+  color:#7a7a7a;
+  letter-spacing:.3px;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  cursor:default;
+}
+.status::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#6b6b6b;
+}
+.status.online{color:#5AD786;}
+.status.online::before{
+  background:#5AD786;
+  box-shadow:0 0 6px #5AD786;
+}
+@media (max-width:560px){
+  .status{display:none;}
+}
+
+p.thinking{
+  color:#9CEAF3;
+  padding:8px 0;
+}
+.thinking .dots{
+  display:inline-block;
+  width:1.4em;
+  text-align:left;
+}
+
+p.answer{
+  color:rgb(238,238,238);
+  padding:8px 0 4px;
+  border-left:2px solid #5AD786;
+  padding-left:12px;
+  margin:4px 0;
+  white-space:pre-wrap;
+  line-height:1.55;
+}
+p.answer.warn{
+  border-left-color:#FABD2F;
+  color:#e4d3a8;
+}
+
+p.sources{
+  font-size:12px;
+  color:#6f6f6f;
+  padding:0 0 8px 12px;
+}
+
+.hint{
+  color:#8d8d8d;
+  font-size:14px;
+}
+
+.stack{
+  display:block;
+  margin-top:4px;
+  font-size:12px;
+  color:#66C2CD;
+}
+
+/* The fixed 500px box left a lot of dead space on phones. */
+@media (max-width:700px){
+  .container{
+    height:calc(100vh - 32px);
+    max-height:none;
+  }
+}

@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&display=swap"
-   rel="stylesheet">
+  <meta name="description"
+    content="Nikhil Nirmal — software developer building AI-powered applications with Python, FastAPI, LangChain and React. Ask the built-in AI assistant about his work.">
+  <meta name="author" content="Nikhil Nirmal">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nikhil Nirmal — AI & Python Developer">
+  <meta property="og:description"
+    content="Interactive terminal portfolio with a built-in RAG assistant. Ask it anything about Nikhil's projects, skills and experience.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231c1c1c'/><text y='.9em' x='.12em' font-size='64' fill='%235AD786' font-family='monospace'>&gt;</text></svg>">
+
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
   <link href="styles/all.css" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
   <title>Nikhil-Nirmal</title>
@@ -13,18 +24,29 @@
   <div class="container">
     <div class="menu">
       <div class="buttons-flex">
-      <div class="button red"></div>
-      <div class="button yellow"></div>
-      <div class="button green"></div>
+        <div class="button red"></div>
+        <div class="button yellow"></div>
+        <div class="button green"></div>
+      </div>
+      <div class="title">
+        <a href="https://github.com/Nikhil-Nirmal" target="_blank" rel="noopener">
+          <h1><i class='fab fa-github'></i> github.com/Nikhil-Nirmal</h1>
+        </a>
+      </div>
+      <div id="assistant-status" class="status">assistant offline</div>
     </div>
-    <div class="title">
-      <a href="https://github.com/Nikhil-Nirmal" target="_blank"><h1><i class='fab fa-github'></i> github.com/Nikhil-Nirmal</h1></a>
-    </div>
-    </div>
+
     <div id="app">
+      <noscript>
+        <p>This portfolio needs JavaScript. Nikhil Nirmal is a software developer working
+          in Python, FastAPI, LangChain and React. Reach him at
+          <a href="mailto:nikhilnirmal783@gmail.com">nikhilnirmal783@gmail.com</a>
+          or <a href="https://github.com/Nikhil-Nirmal">github.com/Nikhil-Nirmal</a>.</p>
+      </noscript>
     </div>
   </div>
 
-  <script src="scripts/main.js"></script>  
+  <script src="scripts/chat.js"></script>
+  <script src="scripts/main.js"></script>
 </body>
 </html>
