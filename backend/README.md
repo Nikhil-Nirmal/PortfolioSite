@@ -1,3 +1,13 @@
+---
+title: Portfolio RAG Assistant
+emoji: 💬
+colorFrom: green
+colorTo: gray
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Portfolio RAG Assistant
 
 A retrieval-augmented generation assistant that answers questions about Nikhil Nirmal,
@@ -178,22 +188,43 @@ against the file contents, so only real changes trigger re-embedding).
 
 ## Deploying
 
-### Render (free tier)
+### Hugging Face Spaces (free, no card, no sleep on CPU basic)
+
+A Space is its own git repository, and it expects the `Dockerfile` at *its* root — so
+this `backend/` directory is pushed as the Space root with `git subtree`.
+
+1. Create a Space: **huggingface.co/new-space** → SDK **Docker**, template **Blank**,
+   hardware **CPU basic (free)**, visibility **Public**.
+2. In the Space: **Settings → Variables and secrets** —
+   - secret `GOOGLE_API_KEY` = your Gemini key
+   - variable `ALLOWED_ORIGINS` = your portfolio's URL
+3. From the repository root, push only this directory:
+
+   ```
+   git remote add hf https://huggingface.co/spaces/<user>/<space>
+   git subtree push --prefix backend hf main
+   ```
+
+   Git asks for a username (your HF username) and a password — paste a **write**
+   access token from huggingface.co/settings/tokens, not your account password.
+4. Copy the Space's direct URL — `https://<user>-<space>.hf.space`, *not* the
+   `huggingface.co/spaces/...` page — into `DEPLOYED_API_BASE` at the top of
+   `scripts/chat.js`.
+
+The YAML header at the top of this file is Space configuration; `app_port: 7860`
+matches the `Dockerfile`. Leave it in place.
+
+### Render (free tier, asks for a card at signup)
 
 1. Push this repository to GitHub.
-2. In Render: **New → Blueprint**, select the repo. It reads `render.yaml`.
+2. In Render: **New → Blueprint**, select the repo. It reads `render.yaml` from the
+   repository root.
 3. Set `GOOGLE_API_KEY` in the service's Environment tab.
-4. Set `ALLOWED_ORIGINS` to your portfolio's URL.
-5. Copy the service URL into `DEPLOYED_API_BASE` at the top of `scripts/chat.js`.
+4. Copy the service URL into `DEPLOYED_API_BASE` at the top of `scripts/chat.js`.
 
 The free tier sleeps after 15 minutes idle, so the first request after a quiet spell
 takes 30–60 seconds. The front end handles this: it shows "waking the server (free
 tier)" rather than appearing broken.
-
-### Hugging Face Spaces (free, no sleep on CPU basic)
-
-Create a Docker Space, push this `backend/` directory, and add `GOOGLE_API_KEY` as a
-Space secret. The included `Dockerfile` works as-is.
 
 ---
 
